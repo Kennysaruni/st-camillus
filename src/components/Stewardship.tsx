@@ -121,7 +121,7 @@ export const Stewardship: React.FC = () => {
                 </div>
                 
                 <p className="text-[10px] text-slate-400 leading-relaxed font-semibold">
-                  *Note: Standard Paybill number for Co-op Bank is 522522. Please enter the church's account prefix **13165225** followed by the designated fund (e.g. *13165225TITHE* or *13165225BUILDING*).
+                  *Note: Standard Paybill number for Co-op Bank is 522522. Please enter the church's account prefix <strong>13165225</strong> followed by the designated fund (e.g. *13165225TITHE* or *13165225BUILDING*).
                 </p>
               </div>
             </GlassCard>

@@ -70,7 +70,7 @@ export const PriestMessage: React.FC = () => {
                 <Heart className="w-3.5 h-3.5 text-red-600" /> The Camillian Charism
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                St. Camillus de Lellis established the Camillians in 1582, adopting the **Red Cross** as a badge of radical service. Today, Fr. Reuben carries this legacy of pastoral care and sacraments to Karuguru.
+                St. Camillus de Lellis established the Camillians in 1582, adopting the <strong className="text-red-600">Red Cross</strong> as a badge of radical service. Today, Fr. Reuben carries this legacy of pastoral care and sacraments to Karuguru.
               </p>
             </GlassCard>
           </motion.div>

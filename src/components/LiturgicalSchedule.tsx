@@ -141,7 +141,7 @@ export const LiturgicalSchedule: React.FC = () => {
                     <div>
                       <h5 className="text-[10px] text-slate-400 font-bold uppercase">Canonical Order</h5>
                       <p className="text-xs font-medium text-slate-500 leading-relaxed">
-                        Outstation of **St. Peter's Catholic Parish, Kwihota**
+                        Outstation of <strong>St. Peter's Catholic Parish, Kwihota</strong>
                       </p>
                     </div>
                   </div>
