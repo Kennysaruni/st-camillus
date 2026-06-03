@@ -7,6 +7,7 @@ import { PriestMessage } from './components/PriestMessage';
 import { History } from './components/History';
 import { Ministries } from './components/Ministries';
 import { Matangazo } from './components/Matangazo';
+import { Readings } from './components/Readings';
 import { LiturgicalSchedule } from './components/LiturgicalSchedule';
 import { Stewardship } from './components/Stewardship';
 import { StrategicPlan } from './components/StrategicPlan';
@@ -67,6 +68,8 @@ function MainAppContent() {
         return <Ministries />;
       case '/matangazo':
         return <Matangazo />;
+      case '/readings':
+        return <Readings />;
       case '/schedule':
         return <LiturgicalSchedule />;
       case '/giving':
@@ -142,7 +145,7 @@ const HomePage: React.FC<{ colors: any }> = ({ colors }) => {
             <p className="text-slate-500 text-xs md:text-sm font-semibold max-w-md mx-auto">Access timings, ministries, and stewardship plans instantly.</p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             
             {/* Timings */}
             <div className="p-6 bg-white border border-slate-200/50 rounded-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
@@ -154,6 +157,19 @@ const HomePage: React.FC<{ colors: any }> = ({ colors }) => {
               </div>
               <a href="/schedule" className="text-xs font-bold flex items-center gap-1.5" style={{ color: colors.primary }}>
                 View Timings &amp; Contact →
+              </a>
+            </div>
+
+            {/* Daily Readings */}
+            <div className="p-6 bg-white border border-slate-200/50 rounded-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+              <div>
+                <h4 className="font-serif font-bold text-lg text-slate-800 mb-2">Daily Readings</h4>
+                <p className="text-xs text-slate-500 leading-relaxed mb-6 font-medium">
+                  Feed on the Word of God daily with scripture readings and reflections aligned with the Catholic liturgical calendar.
+                </p>
+              </div>
+              <a href="/readings" className="text-xs font-bold flex items-center gap-1.5" style={{ color: colors.primary }}>
+                Read Today's Word →
               </a>
             </div>
 

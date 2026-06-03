@@ -6,7 +6,7 @@ import { Users, Music, Heart, Sparkles, Smile, ShieldCheck, Home } from 'lucide-
 
 import choirImg from '../assets/Choir.jpeg';
 import cwaImg from '../assets/CWA.jpeg';
-import cmaImg from '../assets/CMA4.jpeg';
+import cmaImg from '../assets/CMA1.jpeg';
 import pmcImg from '../assets/PMC.jpeg';
 import serversImg from '../assets/Alter Servers.jpeg';
 import welfareImg from '../assets/Welfare.jpeg';

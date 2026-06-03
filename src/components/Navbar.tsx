@@ -23,6 +23,7 @@ export const Navbar: React.FC = () => {
     { label: 'History', path: '/history' },
     { label: 'Leadership', path: '/leadership' },
     { label: 'Ministries', path: '/ministries' },
+    { label: 'Readings', path: '/readings' },
     { label: 'Matangazo', path: '/matangazo' },
     { label: 'Schedule', path: '/schedule' },
     { label: 'Giving', path: '/giving' },
