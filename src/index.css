@@ -6,13 +6,18 @@
   --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
 
   /* Liturgical Dynamic Vars */
-  --liturgical-aura: var(--aura-color, #1B5E20);
-  --liturgical-glow: var(--glow-color, rgba(27, 94, 32, 0.1));
+  --liturgical-aura: var(--aura-color, #1E5E2F);
+  --liturgical-glow: var(--glow-color, rgba(30, 94, 47, 0.06));
 }
 
 @layer base {
   body {
     @apply font-sans text-slate-800 bg-[#FAF9F6] antialiased overflow-x-hidden;
+    /* Static GPU-optimized background gradients to replace heavy moving divs */
+    background-image: 
+      radial-gradient(circle at 15% 15%, var(--liturgical-glow) 0%, transparent 40%),
+      radial-gradient(circle at 85% 85%, var(--liturgical-glow) 0%, transparent 40%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, .font-liturgical {
@@ -20,42 +25,34 @@
   }
 }
 
+/* Optimized Glass Card styles - removed will-change layer bloating */
 .glass-card {
-  @apply backdrop-blur-md bg-white/70 border border-slate-200/50 rounded-2xl;
-  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.06);
-  will-change: backdrop-filter, transform;
-  transform: translateZ(0); /* Hardware acceleration */
+  @apply backdrop-blur-md bg-white/70 border border-slate-200/50 rounded-lg;
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04);
 }
 
 .glass-pill {
   @apply backdrop-blur-xl bg-white/80 border border-slate-200/60 rounded-full;
-  box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.05);
-  will-change: backdrop-filter;
-  transform: translateZ(0);
+  box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.03);
 }
 
 .glass-card-light {
-  @apply backdrop-blur-md bg-white/90 border border-slate-100 rounded-2xl;
-  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04);
-}
-
-.aura-blob {
-  @apply absolute rounded-full blur-[140px] opacity-15 mix-blend-multiply animate-pulse;
-  background: radial-gradient(circle, var(--liturgical-aura) 0%, transparent 70%);
+  @apply backdrop-blur-md bg-white/90 border border-slate-100 rounded-lg;
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.03);
 }
 
 .etched-border {
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.05);
 }
 
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-4px); } /* Reduced amplitude for smoother paint updates */
   100% { transform: translateY(0px); }
 }
 
 .animate-float {
-  animation: float 5s ease-in-out infinite;
+  animation: float 6s ease-in-out infinite;
 }
 
 /* Custom Scrollbar */
@@ -72,4 +69,3 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #CBD5E1;
 }
-
