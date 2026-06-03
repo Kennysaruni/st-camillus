@@ -38,7 +38,7 @@ export const Navbar: React.FC = () => {
           <img 
             src={logoImg} 
             alt="St. Camillus Logo" 
-            className="w-10 h-10 object-contain rounded-md border border-slate-100 bg-slate-50 p-0.5" 
+            className="w-10 h-10 object-contain rounded-md" 
           />
           <span className="font-serif font-bold text-base md:text-lg tracking-tight text-slate-800">
             St. Camillus <span className="text-xs font-sans font-medium text-slate-500 block md:inline md:ml-1">Karuguru</span>
