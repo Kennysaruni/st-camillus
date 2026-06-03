@@ -7,12 +7,12 @@
 
   /* Liturgical Dynamic Vars */
   --liturgical-aura: var(--aura-color, #1B5E20);
-  --liturgical-glow: var(--glow-color, rgba(27, 94, 32, 0.2));
+  --liturgical-glow: var(--glow-color, rgba(27, 94, 32, 0.1));
 }
 
 @layer base {
   body {
-    @apply font-sans text-slate-100 bg-[#0A0A0A] antialiased overflow-x-hidden;
+    @apply font-sans text-slate-800 bg-[#FAF9F6] antialiased overflow-x-hidden;
   }
 
   h1, h2, h3, h4, .font-liturgical {
@@ -21,37 +21,55 @@
 }
 
 .glass-card {
-  @apply backdrop-blur-md bg-white/[0.05] border border-white/10 rounded-2xl;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  @apply backdrop-blur-md bg-white/70 border border-slate-200/50 rounded-2xl;
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.06);
   will-change: backdrop-filter, transform;
   transform: translateZ(0); /* Hardware acceleration */
 }
 
 .glass-pill {
-  @apply backdrop-blur-xl bg-white/10 border border-white/20 rounded-full;
+  @apply backdrop-blur-xl bg-white/80 border border-slate-200/60 rounded-full;
+  box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.05);
   will-change: backdrop-filter;
   transform: translateZ(0);
 }
 
 .glass-card-light {
-  @apply backdrop-blur-md bg-white/70 border border-white/20 rounded-2xl;
+  @apply backdrop-blur-md bg-white/90 border border-slate-100 rounded-2xl;
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04);
 }
 
 .aura-blob {
-  @apply absolute rounded-full blur-[120px] opacity-40 mix-blend-screen animate-pulse;
+  @apply absolute rounded-full blur-[140px] opacity-15 mix-blend-multiply animate-pulse;
   background: radial-gradient(circle, var(--liturgical-aura) 0%, transparent 70%);
 }
 
 .etched-border {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
   100% { transform: translateY(0px); }
 }
 
 .animate-float {
-  animation: float 4s ease-in-out infinite;
+  animation: float 5s ease-in-out infinite;
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+

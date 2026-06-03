@@ -1,97 +1,112 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useLiturgicalTheme, LiturgicalSeason } from '../context/LiturgicalContext';
-import { Church, Menu, X, ChevronRight } from 'lucide-react';
+import { useLiturgicalTheme } from '../context/LiturgicalContext';
+import { Menu, X, ChevronRight } from 'lucide-react';
+import logoImg from '../assets/Church Logo.png';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { season, setSeason, colors } = useLiturgicalTheme();
-  const { scrollY } = useScroll();
+  const { colors } = useLiturgicalTheme();
   
-  const navOpacity = useTransform(scrollY, [0, 100], [0.8, 1]);
-  const navScale = useTransform(scrollY, [0, 100], [1, 0.95]);
+  // Track location pathname for active state highlighting
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
-  const seasons: { label: string; value: LiturgicalSeason }[] = [
-    { label: 'Ordinary', value: 'ORDINARY_TIME' },
-    { label: 'Lent', value: 'LENT_ADVENT' },
-    { label: 'Easter', value: 'EASTER_CHRISTMAS' },
-    { label: 'Feast', value: 'FEAST_DAYS' },
+  useEffect(() => {
+    const handleLocationChange = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handleLocationChange);
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, []);
+
+  const navLinks = [
+    { label: 'Home', path: '/' },
+    { label: 'History', path: '/history' },
+    { label: 'Leadership', path: '/leadership' },
+    { label: 'Ministries', path: '/ministries' },
+    { label: 'Matangazo', path: '/matangazo' },
+    { label: 'Schedule', path: '/schedule' },
+    { label: 'Giving', path: '/giving' },
+    { label: 'Strategic Plan', path: '/strategic' },
   ];
 
   return (
-    <motion.nav
-      style={{ opacity: navOpacity, scale: navScale }}
-      className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl"
-    >
-      <div className="glass-pill px-6 py-3 flex items-center justify-between shadow-2xl">
-        <div className="flex items-center gap-2">
-          <Church className="w-6 h-6" style={{ color: colors.primary }} />
-          <span className="font-serif font-bold text-lg hidden sm:block tracking-tight">
-            St. Camillus <span className="text-sm font-sans font-normal opacity-70">Karuguru</span>
+    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/60 shadow-sm">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-3.5 flex items-center justify-between">
+        
+        {/* Logo and Title */}
+        <a href="/" className="flex items-center gap-3 group">
+          <img 
+            src={logoImg} 
+            alt="St. Camillus Logo" 
+            className="w-10 h-10 object-contain rounded-md border border-slate-100 bg-slate-50 p-0.5" 
+          />
+          <span className="font-serif font-bold text-base md:text-lg tracking-tight text-slate-800">
+            St. Camillus <span className="text-xs font-sans font-medium text-slate-500 block md:inline md:ml-1">Karuguru</span>
           </span>
+        </a>
+
+        {/* Desktop Links */}
+        <div className="hidden xl:flex items-center gap-8">
+          <nav className="flex items-center gap-8">
+            {navLinks.map((link) => {
+              const isActive = currentPath === link.path;
+              return (
+                <a
+                  key={link.path}
+                  href={link.path}
+                  className="text-xs font-bold uppercase tracking-wider transition-colors py-2 relative"
+                  style={{ color: isActive ? colors.primary : '#475569' }}
+                >
+                  {link.label}
+                  {isActive && (
+                    <span 
+                      className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full animate-pulse" 
+                      style={{ backgroundColor: colors.primary }}
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
         </div>
 
-        <div className="hidden md:flex items-center gap-8">
-          <a href="#history" className="text-sm font-medium hover:text-white/70 transition-colors">History</a>
-          <a href="#mass" className="text-sm font-medium hover:text-white/70 transition-colors">Mass</a>
-          <a href="#matangazo" className="text-sm font-medium hover:text-white/70 transition-colors">Matangazo</a>
-          
-          <div className="flex items-center bg-black/20 rounded-full p-1 gap-1">
-            {seasons.map((s) => (
-              <button
-                key={s.value}
-                onClick={() => setSeason(s.value)}
-                className={`text-[10px] px-2 py-1 rounded-full transition-all ${
-                  season === s.value 
-                    ? 'bg-white text-black shadow-lg scale-105' 
-                    : 'text-white/50 hover:text-white'
-                }`}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
+        {/* CTA Button & Mobile Trigger */}
+        <div className="flex items-center gap-3">
+          <a 
+            href="/schedule" 
+            className="hidden sm:flex px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:scale-[1.02] transition-all"
+            style={{ backgroundColor: colors.primary }}
+          >
+            Join Mass <ChevronRight className="w-3.5 h-3.5 ml-1 inline" />
+          </a>
+
+          <button className="xl:hidden p-1.5 text-slate-700 hover:text-slate-900 cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-
-        <button className="bg-white text-black px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-1 hover:scale-105 transition-transform">
-          New Here? <ChevronRight className="w-4 h-4" />
-        </button>
-
-        <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X /> : <Menu />}
-        </button>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="absolute top-20 left-0 w-full glass-card p-6 flex flex-col gap-4 md:hidden"
-        >
-          <a href="#history" onClick={() => setIsOpen(false)} className="text-lg font-medium">History</a>
-          <a href="#mass" onClick={() => setIsOpen(false)} className="text-lg font-medium">Mass</a>
-          <a href="#matangazo" onClick={() => setIsOpen(false)} className="text-lg font-medium">Matangazo</a>
-          <hr className="border-white/10" />
-          <p className="text-xs uppercase tracking-widest opacity-50 font-bold">Liturgical Season</p>
-          <div className="flex flex-wrap gap-2">
-            {seasons.map((s) => (
-              <button
-                key={s.value}
-                onClick={() => {
-                  setSeason(s.value);
-                  setIsOpen(false);
-                }}
-                className={`text-xs px-3 py-2 rounded-full border border-white/20 transition-all ${
-                  season === s.value ? 'bg-white text-black' : 'text-white/70 shadow-sm'
-                }`}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-        </motion.div>
+        <div className="absolute top-[65px] left-0 w-full bg-white border-b border-slate-200 p-6 flex flex-col gap-4 xl:hidden shadow-lg z-50">
+          <nav className="flex flex-col gap-3">
+            {navLinks.map((link) => {
+              const isActive = currentPath === link.path;
+              return (
+                <a
+                  key={link.path}
+                  href={link.path}
+                  onClick={() => setIsOpen(false)}
+                  className="text-sm font-bold uppercase tracking-wider py-1.5 border-b border-slate-50 last:border-0"
+                  style={{ color: isActive ? colors.primary : '#475569' }}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
       )}
-    </motion.nav>
+    </header>
   );
 };

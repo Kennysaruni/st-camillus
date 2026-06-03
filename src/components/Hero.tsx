@@ -1,82 +1,128 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useLiturgicalTheme } from '../context/LiturgicalContext';
 import { GlassCard } from './GlassCard';
-import { Clock, Users, ArrowDown } from 'lucide-react';
+import { Clock, Users, ArrowDown, ChevronRight } from 'lucide-react';
+
+import hero1 from '../assets/Church Beginning.jpeg';
+import hero2 from '../assets/Church beginning 1.jpeg';
+import hero3 from '../assets/Church beginning 2.jpeg';
+
+const HERO_IMAGES = [hero1, hero2, hero3];
 
 export const Hero: React.FC = () => {
   const { colors } = useLiturgicalTheme();
+  const [currentImgIndex, setCurrentImgIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImgIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center pt-24 px-6 overflow-hidden">
-      {/* Hero Image / Video Container (Simulated with blurred color block for context) */}
-      <div className="absolute inset-0 -z-20 opacity-20 bg-[url('https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&q=80')] bg-cover bg-center" />
+    <section className="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-16 px-6 overflow-hidden">
+      {/* Background Image Carousel with elegant fade transition */}
+      <div className="absolute inset-0 -z-20 bg-slate-100">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentImgIndex}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 0.25, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${HERO_IMAGES[currentImgIndex]})` }}
+          />
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/80 via-[#FAF9F6]/20 to-[#FAF9F6]" />
+      </div>
       
-      <div className="text-center max-w-4xl mb-12">
+      <div className="text-center max-w-4xl mb-8 mt-8">
         <motion.p 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-sm font-bold uppercase tracking-[0.3em] mb-4"
+          className="text-xs md:text-sm font-bold uppercase tracking-[0.25em] mb-4"
           style={{ color: colors.primary }}
         >
-          Welcome to St. Camillus de Lellis
+          Welcome to St. Camillus de Lellis Outstation, Karuguru
         </motion.p>
         <motion.h1 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="text-6xl md:text-8xl font-serif font-bold mb-8 leading-tight tracking-tight"
+          className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-6 leading-tight tracking-tight text-slate-800"
         >
-          Faith <span className="italic font-normal">in the heart</span> of Ruiru
+          Faith <span className="italic font-normal text-slate-600">in the heart</span> of Ruiru
         </motion.h1>
+        
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-sm md:text-base max-w-xl mx-auto text-slate-600 leading-relaxed font-medium"
+        >
+          "Commit your work to the Lord and your plans will be established." 
+          <span className="block mt-1 font-serif italic text-slate-500 font-bold">— Proverbs 16:3</span>
+        </motion.p>
       </div>
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 40 }}
+        initial={{ opacity: 0, scale: 0.95, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ delay: 0.2, type: "spring", stiffness: 100 }}
-        className="w-full max-w-3xl animate-float"
+        transition={{ delay: 0.3, type: "spring", stiffness: 90 }}
+        className="w-full max-w-3xl animate-float z-10"
       >
-        <GlassCard className="p-8 md:p-12 border-white/20 !bg-white/[0.07] backdrop-blur-3xl shadow-glow">
+        <GlassCard className="p-6 md:p-10 border-slate-200/50 !bg-white/80 backdrop-blur-3xl shadow-xl">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 mb-6 pulse-glow">
-                <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">Next Sunday Mass</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 mb-6">
+                <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.primary }} />
+                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500">Next Sunday Mass</span>
               </div>
               
-              <h3 className="text-3xl font-serif font-bold mb-4">You are invited to join our community.</h3>
+              <h3 className="text-2xl md:text-3xl font-serif font-bold text-slate-800 mb-4 leading-tight">
+                You are warmly invited to join our community.
+              </h3>
               
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl glass-card flex items-center justify-center" style={{ borderColor: `${colors.primary}33` }}>
-                    <Clock className="w-5 h-5" style={{ color: colors.primary }} />
+                  <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center">
+                    <Clock className="w-4 h-4" style={{ color: colors.primary }} />
                   </div>
                   <div>
-                    <p className="text-xs opacity-50 font-bold uppercase">Mass Times</p>
-                    <p className="font-medium">07:30 AM & 09:30 AM</p>
+                    <p className="text-[10px] text-slate-400 font-bold uppercase">Mass Time</p>
+                    <p className="font-semibold text-slate-700">09:30 AM (Sundays)</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl glass-card flex items-center justify-center" style={{ borderColor: `${colors.primary}33` }}>
-                    <Users className="w-5 h-5" style={{ color: colors.primary }} />
+                  <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center">
+                    <Users className="w-4 h-4" style={{ color: colors.primary }} />
                   </div>
                   <div>
-                    <p className="text-xs opacity-50 font-bold uppercase">Animated By</p>
-                    <p className="font-medium text-lg" style={{ color: colors.primary }}>St. Cecilia Choir</p>
+                    <p className="text-[10px] text-slate-400 font-bold uppercase">Animated By</p>
+                    <p className="font-semibold text-slate-700">St. Michael the Archangel Choir</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-col gap-3">
-              <button className="w-full py-4 glass-card bg-white text-black font-bold text-lg hover:scale-[1.02] active:scale-95 transition-all">
-                Plan Your Visit
-              </button>
-              <button className="w-full py-4 glass-card text-white font-bold text-lg border-white/10 hover:bg-white/5 transition-colors">
-                View Bulletin
-              </button>
+              <a 
+                href="/schedule"
+                className="w-full py-3.5 rounded-xl font-bold text-sm text-center tracking-wide text-white transition-all shadow-md hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-1"
+                style={{ backgroundColor: colors.primary }}
+              >
+                Plan Your Visit <ChevronRight className="w-4 h-4" />
+              </a>
+              <a 
+                href="/giving"
+                className="w-full py-3.5 rounded-xl font-bold text-sm text-center tracking-wide text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-1"
+              >
+                Support Our Sanctuary
+              </a>
             </div>
           </div>
         </GlassCard>
@@ -84,12 +130,13 @@ export const Hero: React.FC = () => {
 
       <motion.div 
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={{ opacity: 0.6 }}
         transition={{ delay: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 cursor-pointer"
+        onClick={() => document.getElementById('leadership')?.scrollIntoView({ behavior: 'smooth' })}
       >
-        <span className="text-[10px] font-bold uppercase tracking-widest">Discover our journey</span>
-        <ArrowDown className="w-4 h-4 animate-bounce" />
+        <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">Discover our journey</span>
+        <ArrowDown className="w-3.5 h-3.5 text-slate-400 animate-bounce" />
       </motion.div>
     </section>
   );
