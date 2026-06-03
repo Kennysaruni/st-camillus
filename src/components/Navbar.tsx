@@ -47,8 +47,8 @@ export const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden xl:flex items-center gap-8">
-          <nav className="flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-8 mr-6">
+          <nav className="flex items-center gap-6">
             {navLinks.map((link) => {
               const isActive = currentPath === link.path;
               return (
