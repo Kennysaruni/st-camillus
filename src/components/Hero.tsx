@@ -77,9 +77,17 @@ export const Hero: React.FC = () => {
         <GlassCard className="p-6 md:p-10 border-slate-200/50 !bg-white/80 backdrop-blur-3xl shadow-xl">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 mb-6">
-                <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: colors.primary }} />
-                <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500">Next Sunday Mass</span>
+              <div className="inline-flex items-center border border-slate-200/80 rounded-md overflow-hidden mb-6 shadow-sm bg-white">
+                <div className="px-3.5 py-1.5 text-[9px] font-bold uppercase tracking-widest text-white flex items-center gap-2" style={{ backgroundColor: colors.primary }}>
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                  </span>
+                  Liturgy
+                </div>
+                <div className="px-4 py-1.5 text-[9px] font-bold uppercase tracking-widest text-slate-500 bg-slate-50/50 border-l border-slate-200/60">
+                  Next Mass: Sunday 09:30 AM
+                </div>
               </div>
               
               <h3 className="text-2xl md:text-3xl font-serif font-bold text-slate-800 mb-4 leading-tight">
