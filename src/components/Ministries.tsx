@@ -133,8 +133,8 @@ export const Ministries: React.FC = () => {
                   key={group.id}
                   onClick={() => setActiveTab(group.id)}
                   className={`w-full text-left px-5 py-4 rounded-lg transition-all flex items-center justify-between border cursor-pointer ${isSelected
-                      ? 'bg-white border-slate-200 shadow-md scale-[1.02]'
-                      : 'bg-transparent border-transparent hover:bg-white/50 text-slate-600'
+                    ? 'bg-white border-slate-200 shadow-md scale-[1.02]'
+                    : 'bg-transparent border-transparent hover:bg-white/50 text-slate-600'
                     }`}
                 >
                   <div className="flex items-center gap-3">

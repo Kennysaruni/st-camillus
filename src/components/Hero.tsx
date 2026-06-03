@@ -4,11 +4,7 @@ import { useLiturgicalTheme } from '../context/LiturgicalContext';
 import { GlassCard } from './GlassCard';
 import { Clock, Users, ArrowDown, ChevronRight } from 'lucide-react';
 
-import hero1 from '../assets/Church Beginning.jpeg';
-import hero2 from '../assets/Church beginning 1.jpeg';
-import hero3 from '../assets/Church beginning 2.jpeg';
-
-const HERO_IMAGES = [hero1, hero2, hero3];
+const HERO_IMAGES = ['/hero1.jpeg', '/hero2.jpeg', '/hero3.jpeg'];
 
 export const Hero: React.FC = () => {
   const { colors } = useLiturgicalTheme();
