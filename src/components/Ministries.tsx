@@ -6,7 +6,7 @@ import { Users, Music, Heart, Sparkles, Smile, ShieldCheck, Home } from 'lucide-
 
 import choirImg from '../assets/Choir.jpeg';
 import cwaImg from '../assets/CWA.jpeg';
-import cmaImg from '../assets/CMA1.jpeg';
+import cmaImg from '../assets/CMA4.jpeg';
 import pmcImg from '../assets/PMC.jpeg';
 import serversImg from '../assets/Alter Servers.jpeg';
 import welfareImg from '../assets/Welfare.jpeg';
@@ -105,11 +105,11 @@ export const Ministries: React.FC = () => {
   return (
     <section id="ministries" className="py-24 px-6 relative overflow-hidden bg-slate-50/50">
       <div className="max-w-7xl mx-auto">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-slate-800 mb-4">Ministries &amp; Ecclesial Groups</h2>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -123,7 +123,7 @@ export const Ministries: React.FC = () => {
 
         {/* Interactive Group Showcase */}
         <div className="grid lg:grid-cols-12 gap-8 items-start mb-24">
-          
+
           {/* Group Navigation Tabs */}
           <div className="lg:col-span-4 space-y-2 max-h-[500px] overflow-y-auto pr-2">
             {groups.map((group) => {
@@ -132,17 +132,15 @@ export const Ministries: React.FC = () => {
                 <button
                   key={group.id}
                   onClick={() => setActiveTab(group.id)}
-                  className={`w-full text-left px-5 py-4 rounded-lg transition-all flex items-center justify-between border cursor-pointer ${
-                    isSelected 
-                      ? 'bg-white border-slate-200 shadow-md scale-[1.02]' 
+                  className={`w-full text-left px-5 py-4 rounded-lg transition-all flex items-center justify-between border cursor-pointer ${isSelected
+                      ? 'bg-white border-slate-200 shadow-md scale-[1.02]'
                       : 'bg-transparent border-transparent hover:bg-white/50 text-slate-600'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div 
-                      className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 border ${
-                        isSelected ? 'text-white' : 'text-slate-400 bg-white border-slate-200'
-                      }`}
+                    <div
+                      className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 border ${isSelected ? 'text-white' : 'text-slate-400 bg-white border-slate-200'
+                        }`}
                       style={isSelected ? { backgroundColor: colors.primary, borderColor: colors.primary } : {}}
                     >
                       {group.icon}
@@ -171,7 +169,7 @@ export const Ministries: React.FC = () => {
                 {/* Info */}
                 <div className="md:col-span-7 flex flex-col justify-between py-2">
                   <div>
-                    <span 
+                    <span
                       className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider text-white mb-4"
                       style={{ backgroundColor: colors.primary }}
                     >
@@ -187,7 +185,7 @@ export const Ministries: React.FC = () => {
                       {activeGroup.desc}
                     </p>
                   </div>
-                  
+
                   <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
                     <span className="text-[10px] text-slate-400 font-bold uppercase">St. Camillus de Lellis</span>
                     <a href="/schedule" className="text-xs font-bold hover:underline" style={{ color: colors.primary }}>
@@ -198,10 +196,10 @@ export const Ministries: React.FC = () => {
 
                 {/* Photo */}
                 <div className="md:col-span-5 aspect-[4/5] rounded-lg overflow-hidden border border-slate-100 shadow-inner">
-                  <img 
-                    src={activeGroup.image} 
-                    alt={activeGroup.name} 
-                    className="w-full h-full object-cover" 
+                  <img
+                    src={activeGroup.image}
+                    alt={activeGroup.name}
+                    className="w-full h-full object-cover"
                   />
                 </div>
               </motion.div>
@@ -221,18 +219,18 @@ export const Ministries: React.FC = () => {
                 Small Christian Communities (Jumuiyas)
               </h3>
               <p className="text-xs md:text-sm text-slate-500 leading-relaxed font-medium mb-6">
-                Small Christian Communities are the foundational unit of Catholic life in Kenya. Neighbours gather weekly in homes to pray, read the Scriptures, support each other, and drive local evangelization. 
+                Small Christian Communities are the foundational unit of Catholic life in Kenya. Neighbours gather weekly in homes to pray, read the Scriptures, support each other, and drive local evangelization.
                 <span className="block mt-3 text-slate-500 italic">At St. Camillus, our Jumuiyas grew from five founding communities to eleven active groups today. Meeting times can be confirmed with the LPC Secretary.</span>
               </p>
             </div>
-            
+
             <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-3 gap-3">
               {jumuiyas.map((jumuiya, idx) => (
-                <div 
+                <div
                   key={idx}
                   className="p-4 rounded-lg bg-white border border-slate-200/60 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex items-center gap-3"
                 >
-                  <div 
+                  <div
                     className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-white font-bold text-xs"
                     style={{ backgroundColor: `${colors.primary}dd` }}
                   >
