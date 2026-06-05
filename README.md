@@ -8,7 +8,7 @@ A modern, responsive, and editorial web portal built for **St. Camillus de Lelli
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
 ### 1. Dynamic Liturgical Theme Engine
 The website incorporates a customized liturgical provider ([LiturgicalContext.tsx](file:///home/kenny/projects/st-camillus/src/context/LiturgicalContext.tsx)) that dynamically calculates the active Catholic liturgical season based on the Gregorian calendar date:
@@ -44,7 +44,7 @@ Detailed profiles and canonical governance:
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 *   **Framework**: [React 19](https://react.dev/) with [Vite](https://vite.dev/) as the build tool.
 *   **Language**: [TypeScript](https://www.typescriptlang.org/) for robust type safety.
@@ -55,7 +55,7 @@ Detailed profiles and canonical governance:
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```bash
 st-camillus/
@@ -89,7 +89,7 @@ st-camillus/
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 Ensure you have **Node.js** (v18 or higher) and **npm** installed on your system.
@@ -126,5 +126,5 @@ Ensure you have **Node.js** (v18 or higher) and **npm** installed on your system
 
 ---
 
-## 🛡️ Transparency & Legal Status
+##  Transparency & Legal Status
 All land parcels utilized by the church (**Ruiru Kiu Block 2/4512 & 2/4513**) are fully registered and secured, ensuring administrative legitimacy and institutional safety. The church operates under the direct ecclesiastical care of the Archdiocese of Nairobi.
