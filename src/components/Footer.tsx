@@ -85,10 +85,20 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Copyright block */}
-      <div className="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[9px] uppercase font-bold tracking-widest text-slate-400">
-        <p>© 2026 St. Camillus Catholic Church, Karuguru. All rights reserved.</p>
-        <p>Designed and developed by <a href="https://latimore.vercel.app">Kenny Latimore</a></p>
-        <div className="flex gap-6">
+      <div className="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col lg:flex-row justify-between items-center gap-6 text-[9px] uppercase font-bold tracking-widest text-slate-400">
+        <p className="text-center lg:text-left">© 2026 St. Camillus Catholic Church, Karuguru. All rights reserved.</p>
+        <p className="text-center text-[10px] normal-case tracking-normal font-semibold text-slate-400">
+          Designed &amp; Developed by{' '}
+          <a 
+            href="https://latimore.vercel.app" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-amber-400 hover:text-amber-300 font-bold transition-colors underline underline-offset-4 decoration-amber-400/30"
+          >
+            Kenny Latimore
+          </a>
+        </p>
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <a href="/strategic" className="hover:text-amber-400 transition-colors">Strategic Plan</a>
           <a href="/giving" className="hover:text-amber-400 transition-colors">Safeguarding</a>
           <a href="https://www.archdioceseofnairobi.org" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Archdiocese of Nairobi</a>
