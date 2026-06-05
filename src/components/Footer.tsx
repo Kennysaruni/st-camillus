@@ -1,4 +1,4 @@
-import React from 'react';
+import React from 'react'
 import { ShieldCheck, Heart, Mail, Phone, MapPin } from 'lucide-react';
 import { useLiturgicalTheme } from '../context/LiturgicalContext';
 import logoImg from '../assets/Church Logo.png';
@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
               St. Camillus <span className="text-xs font-sans opacity-60 block font-semibold uppercase tracking-wider">Karuguru, Ruiru</span>
             </h2>
           </div>
-          
+
           <div className="bg-white/5 border border-white/10 p-6 rounded-2xl mb-8 max-w-md shadow-lg">
             <h4 className="text-xs font-bold uppercase tracking-wider mb-4 flex items-center gap-2 text-amber-400">
               <ShieldCheck className="w-4 h-4 text-emerald-400" /> Institutional Transparency
@@ -27,20 +27,20 @@ export const Footer: React.FC = () => {
             <p className="text-xs opacity-70 leading-relaxed mb-5 font-medium">
               Our church parcels (Ruiru Kiu Block 2/4512 &amp; 2/4513) are fully registered and secured. We operate under the pastoral care of the Camillian Fathers.
             </p>
-            
+
             <div className="flex items-center gap-6">
-               <div className="text-left">
-                 <p className="text-[9px] font-bold opacity-45 tracking-widest">FAMILIES</p>
-                 <p className="text-xl font-serif font-bold text-amber-400">200+</p>
-               </div>
-               <div className="text-left border-l border-white/10 pl-6">
-                 <p className="text-[9px] font-bold opacity-45 tracking-widest">MEMBERS</p>
-                 <p className="text-xl font-serif font-bold text-amber-400">600+</p>
-               </div>
-               <div className="text-left border-l border-white/10 pl-6">
-                 <p className="text-[9px] font-bold opacity-45 tracking-widest">JUMUIYAS</p>
-                 <p className="text-xl font-serif font-bold text-amber-400">11</p>
-               </div>
+              <div className="text-left">
+                <p className="text-[9px] font-bold opacity-45 tracking-widest">FAMILIES</p>
+                <p className="text-xl font-serif font-bold text-amber-400">200+</p>
+              </div>
+              <div className="text-left border-l border-white/10 pl-6">
+                <p className="text-[9px] font-bold opacity-45 tracking-widest">MEMBERS</p>
+                <p className="text-xl font-serif font-bold text-amber-400">600+</p>
+              </div>
+              <div className="text-left border-l border-white/10 pl-6">
+                <p className="text-[9px] font-bold opacity-45 tracking-widest">JUMUIYAS</p>
+                <p className="text-xl font-serif font-bold text-amber-400">11</p>
+              </div>
             </div>
           </div>
         </div>
@@ -87,10 +87,11 @@ export const Footer: React.FC = () => {
       {/* Copyright block */}
       <div className="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[9px] uppercase font-bold tracking-widest text-slate-400">
         <p>© 2026 St. Camillus Catholic Church, Karuguru. All rights reserved.</p>
+        <p>Designed and developed by <a href="https://latimore.vercel.app">Kenny Latimore</a></p>
         <div className="flex gap-6">
-           <a href="/strategic" className="hover:text-amber-400 transition-colors">Strategic Plan</a>
-           <a href="/giving" className="hover:text-amber-400 transition-colors">Safeguarding</a>
-           <a href="https://www.archdioceseofnairobi.org" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Archdiocese of Nairobi</a>
+          <a href="/strategic" className="hover:text-amber-400 transition-colors">Strategic Plan</a>
+          <a href="/giving" className="hover:text-amber-400 transition-colors">Safeguarding</a>
+          <a href="https://www.archdioceseofnairobi.org" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Archdiocese of Nairobi</a>
         </div>
       </div>
     </footer>
