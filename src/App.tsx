@@ -12,6 +12,7 @@ import { LiturgicalSchedule } from './components/LiturgicalSchedule';
 import { Stewardship } from './components/Stewardship';
 import { StrategicPlan } from './components/StrategicPlan';
 import { Footer } from './components/Footer';
+import { NotFound } from './components/NotFound';
 
 import priestImg from './assets/Rev Fr Reuben.jpeg';
 
@@ -77,7 +78,7 @@ function MainAppContent() {
       case '/strategic':
         return <StrategicPlan />;
       default:
-        return <HomePage colors={colors} />;
+        return <NotFound />;
     }
   };
 
