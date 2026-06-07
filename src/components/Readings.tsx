@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLiturgicalTheme, getLiturgicalSeason } from '../context/LiturgicalContext';
 import { GlassCard } from './GlassCard';
-import { Calendar, BookOpen, Quote, HelpCircle, ArrowLeft, ArrowRight, Heart } from 'lucide-react';
+import { Calendar, BookOpen, Quote, HelpCircle, ArrowLeft, ArrowRight, Heart, Globe } from 'lucide-react';
 
 interface ScriptureReading {
   citation: string;
   title: string;
   text: string;
+  isHtml?: boolean;
 }
 
 interface DailyReadings {
@@ -30,6 +31,42 @@ const formatDateKey = (date: Date): string => {
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+};
+
+// Strip HTML tags from a string (useful for clean citations)
+const stripHtml = (html: string): string => {
+  if (!html) return '';
+  return html.replace(/<[^>]*>/g, '').trim();
+};
+
+// Clean reading text by removing copyright and subscription footers
+const cleanReadingHtml = (html: string): string => {
+  if (!html) return '';
+  let cleaned = html;
+  
+  // Look for common markers
+  const markers = [
+    '<br />Copyright', 
+    'Copyright ©', 
+    '<br />To receive the Gospel', 
+    'subscribe here',
+    'To receive the Gospel'
+  ];
+  
+  for (const marker of markers) {
+    const idx = cleaned.indexOf(marker);
+    if (idx !== -1) {
+      cleaned = cleaned.substring(0, idx);
+    }
+  }
+  
+  // Clean trailing breaks and whitespace
+  cleaned = cleaned.trim();
+  while (cleaned.endsWith('<br />') || cleaned.endsWith('<br>') || cleaned.endsWith('<br/>')) {
+    cleaned = cleaned.replace(/(?:<br\s*\/?>)+$/, '').trim();
+  }
+  
+  return cleaned;
 };
 
 // Database of specific readings around June 2026
@@ -243,6 +280,13 @@ export const Readings: React.FC = () => {
   // Local date state
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [activeReadingTab, setActiveReadingTab] = useState<'first' | 'second' | 'psalm' | 'gospel'>('first');
+  const [liveReadings, setLiveReadings] = useState<DailyReadings | null>(null);
+  const [isLoadingLive, setIsLoadingLive] = useState<boolean>(false);
+  
+  // Language and translation states
+  const [language, setLanguage] = useState<'en' | 'sw'>('en');
+  const [translatedCache, setTranslatedCache] = useState<Record<string, { title: string; citation: string; text: string }>>({});
+  const [isTranslating, setIsTranslating] = useState<boolean>(false);
 
   // Format date input value (YYYY-MM-DD)
   const dateInputValue = formatDateKey(selectedDate);
@@ -255,6 +299,7 @@ export const Readings: React.FC = () => {
       const newDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
       setSelectedDate(newDate);
       setActiveReadingTab('first');
+      setLanguage('en');
     }
   };
 
@@ -264,14 +309,221 @@ export const Readings: React.FC = () => {
     next.setDate(selectedDate.getDate() + days);
     setSelectedDate(next);
     setActiveReadingTab('first');
+    setLanguage('en');
   };
 
   // Calculate Liturgical details
   const dateKey = formatDateKey(selectedDate);
   const calculatedSeason = getLiturgicalSeason(selectedDate);
 
-  // Retrieve readings (DB lookup, fallback to season templates)
-  let dayReadings = READINGS_DB[dateKey];
+  useEffect(() => {
+    let active = true;
+    
+    const fetchLiveReadings = async () => {
+      // API only supports date within 30 days
+      const diffTime = Math.abs(selectedDate.getTime() - new Date().getTime());
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays > 30) {
+        if (active) {
+          setLiveReadings(null);
+          setIsLoadingLive(false);
+        }
+        return;
+      }
+
+      setIsLoadingLive(true);
+      const formattedDate = dateKey.replace(/-/g, ''); // YYYYMMDD
+      
+      try {
+        const urlLiturgy = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=liturgic_t`;
+        const urlTitleFR = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading_lt&content=FR`;
+        const urlFirstReading = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading&content=FR`;
+        const urlTitlePS = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading_lt&content=PS`;
+        const urlPsalm = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading&content=PS`;
+        const urlTitleSR = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading_lt&content=SR`;
+        const urlSecondReading = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading&content=SR`;
+        const urlTitleGSP = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading_lt&content=GSP`;
+        const urlGospel = `https://feed.evangelizo.org/v2/reader.php?date=${formattedDate}&lang=AM&type=reading&content=GSP`;
+
+        const [
+          resLiturgy,
+          resTitleFR, resFR,
+          resTitlePS, resPS,
+          resTitleSR, resSR,
+          resTitleGSP, resGSP
+        ] = await Promise.all([
+          fetch(urlLiturgy).then(r => r.text()),
+          fetch(urlTitleFR).then(r => r.text()),
+          fetch(urlFirstReading).then(r => r.text()),
+          fetch(urlTitlePS).then(r => r.text()),
+          fetch(urlPsalm).then(r => r.text()),
+          fetch(urlTitleSR).then(r => r.text()),
+          fetch(urlSecondReading).then(r => r.text()),
+          fetch(urlTitleGSP).then(r => r.text()),
+          fetch(urlGospel).then(r => r.text())
+        ]);
+
+        if (!active) return;
+
+        const isError = (text: string) => text.includes('Error : wrong') || text.trim() === '';
+        
+        if (isError(resFR) || isError(resGSP)) {
+          throw new Error('Invalid readings returned from feed');
+        }
+
+        const parsedLiturgy = resLiturgy.trim();
+        const options: Intl.DateTimeFormatOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateFormattedStr = selectedDate.toLocaleDateString('en-US', options);
+        
+        let seasonLabel = 'Ordinary Time';
+        if (calculatedSeason === 'LENT_ADVENT') seasonLabel = 'Lent / Advent Season';
+        else if (calculatedSeason === 'EASTER_CHRISTMAS') seasonLabel = 'Easter / Christmas Season';
+        else if (calculatedSeason === 'FEAST_DAYS') seasonLabel = 'Feast / Solemnity';
+
+        const localReflection = READINGS_DB[dateKey]?.reflection;
+        const reflection = localReflection || {
+          title: 'Reflecting on the Word',
+          text: 'Let the Word of God fill your heart today. Meditate on the teachings of Christ and carry His peace into your community.'
+        };
+
+        const readingsObj: DailyReadings = {
+          dateStr: dateFormattedStr,
+          seasonName: seasonLabel,
+          liturgicalDay: parsedLiturgy || `${selectedDate.toLocaleDateString('en-US', { weekday: 'long' })} of the Liturgical Year`,
+          firstReading: {
+            citation: stripHtml(resTitleFR),
+            title: 'First Reading',
+            text: cleanReadingHtml(resFR),
+            isHtml: true
+          },
+          psalm: {
+            citation: stripHtml(resTitlePS),
+            title: 'Responsorial Psalm',
+            text: cleanReadingHtml(resPS),
+            isHtml: true
+          },
+          gospel: {
+            citation: stripHtml(resTitleGSP),
+            title: 'Gospel',
+            text: cleanReadingHtml(resGSP),
+            isHtml: true
+          },
+          reflection
+        };
+
+        if (resTitleSR && !isError(resTitleSR) && resSR && !isError(resSR)) {
+          readingsObj.secondReading = {
+            citation: stripHtml(resTitleSR),
+            title: 'Second Reading',
+            text: cleanReadingHtml(resSR),
+            isHtml: true
+          };
+        }
+
+        setLiveReadings(readingsObj);
+      } catch (err) {
+        console.error('Failed to fetch live daily readings:', err);
+        if (active) {
+          setLiveReadings(null);
+        }
+      } finally {
+        if (active) {
+          setIsLoadingLive(false);
+        }
+      }
+    };
+
+    fetchLiveReadings();
+    
+    return () => {
+      active = false;
+    };
+  }, [selectedDate, dateKey, calculatedSeason]);
+
+  // Retrieve readings (API lookup, DB lookup, or fallback to season templates)
+  let dayReadings = liveReadings || READINGS_DB[dateKey];
+
+  // Reset translation language if active tab changes
+  useEffect(() => {
+    setLanguage('en');
+  }, [activeReadingTab]);
+
+  const translateToSwahili = async (text: string, citation: string, tab: string) => {
+    const cacheKey = `${dateKey}_${tab}`;
+    if (translatedCache[cacheKey]) {
+      setLanguage('sw');
+      return;
+    }
+
+    setIsTranslating(true);
+    try {
+      // Split scripture by line breaks to translate paragraph-by-paragraph to avoid API query length limits
+      const paragraphs = text.split(/(?:<br\s*\/?>)+/i);
+      
+      const translatedParagraphs = await Promise.all(
+        paragraphs.map(async (p) => {
+          const trimmed = p.trim();
+          if (!trimmed) return '';
+          
+          // Decode html entities in API request to get better translation results
+          const rawText = trimmed
+            .replace(/&quot;/g, '"')
+            .replace(/&amp;/g, '&')
+            .replace(/&#8217;/g, "'")
+            .replace(/&#8211;/g, "–");
+          
+          const response = await fetch(
+            `https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawText)}&langpair=en|sw`
+          );
+          const data = await response.json();
+          return data.responseData?.translatedText || trimmed;
+        })
+      );
+
+      // Translate the citation title
+      const citationRes = await fetch(
+        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(citation.replace(/<[^>]*>/g, ''))}&langpair=en|sw`
+      );
+      const citationData = await citationRes.json();
+      const translatedCitation = citationData.responseData?.translatedText || citation;
+
+      // Translate Liturgical Titles
+      let tabTitle = 'Somo';
+      if (tab === 'first') tabTitle = 'Somo la Kwanza';
+      else if (tab === 'second') tabTitle = 'Somo la Pili';
+      else if (tab === 'psalm') tabTitle = 'Zaburi ya Kuitikizana';
+      else if (tab === 'gospel') tabTitle = 'Injili ya Leo';
+
+      setTranslatedCache((prev) => ({
+        ...prev,
+        [cacheKey]: {
+          title: tabTitle,
+          citation: translatedCitation,
+          text: translatedParagraphs.join('<br /><br />')
+        }
+      }));
+      setLanguage('sw');
+    } catch (err) {
+      console.error('Failed to translate reading:', err);
+      alert('Imeshindwa kutafsiri kwa Kiswahili. Tafadhali jaribu tena baadaye.');
+    } finally {
+      setIsTranslating(false);
+    }
+  };
+
+  const toggleLanguage = () => {
+    if (language === 'sw') {
+      setLanguage('en');
+    } else {
+      let srcReading = dayReadings.firstReading;
+      if (activeReadingTab === 'second') srcReading = dayReadings.secondReading || dayReadings.firstReading;
+      else if (activeReadingTab === 'psalm') srcReading = dayReadings.psalm;
+      else if (activeReadingTab === 'gospel') srcReading = dayReadings.gospel;
+      
+      translateToSwahili(srcReading.text, srcReading.citation, activeReadingTab);
+    }
+  };
   if (!dayReadings) {
     const defaultSeasonReadings = FALLBACK_READINGS[calculatedSeason] || FALLBACK_READINGS['ORDINARY_TIME'];
     
@@ -293,8 +545,18 @@ export const Readings: React.FC = () => {
     };
   }
 
-  // Get active reading content based on selected tab
-  const getSelectedReading = () => {
+  // Get active reading content based on selected tab and language
+  const getDisplayReading = () => {
+    const cacheKey = `${dateKey}_${activeReadingTab}`;
+    if (language === 'sw' && translatedCache[cacheKey]) {
+      return {
+        title: translatedCache[cacheKey].title,
+        citation: translatedCache[cacheKey].citation,
+        text: translatedCache[cacheKey].text,
+        isHtml: true
+      };
+    }
+
     switch (activeReadingTab) {
       case 'first':
         return dayReadings.firstReading;
@@ -309,7 +571,7 @@ export const Readings: React.FC = () => {
     }
   };
 
-  const currentReading = getSelectedReading();
+  const currentReading = getDisplayReading();
 
   // Liturgical color labels
   const getLiturgicalColorInfo = () => {
@@ -465,18 +727,47 @@ export const Readings: React.FC = () => {
               transition={{ duration: 0.2 }}
             >
               <GlassCard className="p-8 border-slate-200 bg-white shadow-md">
-                <div className="flex justify-between items-baseline mb-6 border-b border-slate-100 pb-4">
-                  <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500 uppercase tracking-widest">
-                    {currentReading.title}
-                  </span>
+                <div className="flex justify-between items-center mb-6 border-b border-slate-100 pb-4 flex-wrap gap-4">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500 uppercase tracking-widest">
+                      {currentReading.title}
+                    </span>
+                    <button
+                      onClick={toggleLanguage}
+                      disabled={isTranslating || isLoadingLive}
+                      className={`text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-200 hover:bg-slate-50 text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-1 cursor-pointer select-none ${
+                        (isTranslating || isLoadingLive) ? 'opacity-50 cursor-not-allowed' : ''
+                      }`}
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      {isTranslating ? 'Inatafsiri...' : language === 'sw' ? 'Translate to English' : 'Tafsiri kwa Kiswahili'}
+                    </button>
+                  </div>
                   <span className="text-sm font-bold font-serif" style={{ color: colors.primary }}>
                     {currentReading.citation}
                   </span>
                 </div>
                 
                 {/* Scrollable text container */}
-                <div className="text-slate-700 leading-relaxed text-sm md:text-base font-medium space-y-4 whitespace-pre-line max-h-[450px] overflow-y-auto pr-3">
-                  {currentReading.text}
+                <div className="text-slate-700 leading-relaxed text-sm md:text-base font-medium space-y-4 max-h-[450px] overflow-y-auto pr-3">
+                  {isLoadingLive || isTranslating ? (
+                    <div className="space-y-4 animate-pulse py-2">
+                      <div className="h-4 bg-slate-200 rounded w-3/4"></div>
+                      <div className="h-4 bg-slate-200 rounded w-5/6"></div>
+                      <div className="h-4 bg-slate-200 rounded w-2/3"></div>
+                      <div className="h-4 bg-slate-200 rounded w-1/2"></div>
+                      <div className="h-4 bg-slate-200 rounded w-4/5"></div>
+                    </div>
+                  ) : currentReading.isHtml ? (
+                    <div 
+                      className="space-y-4 readings-html-content"
+                      dangerouslySetInnerHTML={{ __html: currentReading.text }} 
+                    />
+                  ) : (
+                    <div className="whitespace-pre-line">
+                      {currentReading.text}
+                    </div>
+                  )}
                 </div>
               </GlassCard>
             </motion.div>
