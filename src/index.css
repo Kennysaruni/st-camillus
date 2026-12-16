@@ -4,7 +4,6 @@
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
 
-  /* Liturgical Dynamic Vars */
   --liturgical-aura: var(--aura-color, #1E5E2F);
   --liturgical-glow: var(--glow-color, rgba(30, 94, 47, 0.06));
 }
@@ -12,8 +11,7 @@
 @layer base {
   body {
     @apply font-sans text-slate-800 bg-[#FAF9F6] antialiased overflow-x-hidden;
-    /* Static GPU-optimized background gradients to replace heavy moving divs */
-    background-image: 
+    background-image:
       radial-gradient(circle at 15% 15%, var(--liturgical-glow) 0%, transparent 40%),
       radial-gradient(circle at 85% 85%, var(--liturgical-glow) 0%, transparent 40%);
     background-attachment: fixed;
@@ -24,7 +22,6 @@
   }
 }
 
-/* Optimized Glass Card styles - removed will-change layer bloating */
 .glass-card {
   @apply backdrop-blur-md bg-white/70 border border-slate-200/50 rounded-lg;
   box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04);
@@ -46,7 +43,7 @@
 
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); } /* Reduced amplitude for smoother paint updates */
+  50% { transform: translateY(-4px); }
   100% { transform: translateY(0px); }
 }
 
@@ -54,17 +51,19 @@
   animation: float 6s ease-in-out infinite;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #FAF9F6;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #E2E8F0;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #CBD5E1;
 }
